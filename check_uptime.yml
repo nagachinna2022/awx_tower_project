@@ -1,0 +1,13 @@
+---
+- name: Print Uptime
+  hosts: all
+  tasks: 
+    - name: print commands using shell module
+      shell: |
+        uptime
+        free
+        uptime
+      register: shell_out
+    - name: Print above shell task output
+      debug:
+        msg: "{{ shell_out }}"
